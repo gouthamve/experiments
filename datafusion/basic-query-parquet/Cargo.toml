@@ -38,5 +38,11 @@ name = "run-queries"
 path = "src/bin/run-queries.rs"
 
 [profile.release]
+lto = "thin"        # Faster than full LTO, still optimized
+codegen-units = 4   # Parallel codegen for faster builds
+
+# Optional: Add a custom profile for maximum performance benchmarking
+[profile.bench]
+inherits = "release"
 lto = true
 codegen-units = 1
